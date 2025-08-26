@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="pageTitle">Viện Công nghệ Khoa học Sức khỏe</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+
+    <style>
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #f0ad4e;
+            --light-color: #ffffff;
+            --dark-color: #333333;
+            --text-color: #555555;
+            --border-color: #dddddd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* ===== HEADER & NAVBAR ===== */
+        .header-section {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-section .navbar {
+            padding: 0.5rem 0;
+        }
+
+        .header-section .logo-container {
+            max-width: 180px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-section .logo {
+            max-height: 50px;
+            width: auto;
+        }
+
+        .header-section .navbar-nav .nav-link {
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            position: relative;
+        }
+
+        .header-section .navbar-nav .nav-link:hover,
+        .header-section .navbar-nav .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .header-section .navbar-nav .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .header-section .navbar-nav .nav-link:hover::before,
+        .header-section .navbar-nav .nav-link.active::before {
+            width: 60%;
+        }
+
+        .header-section .search-form {
+            min-width: 250px;
+        }
+
+        /* ===== HERO SLIDER ===== */
+        .hero-slider {
+            margin-top: 5px;
+        }
+
+        .hero-slider .slider-item {
+            position: relative;
+            color: var(--light-color);
+        }
+
+        .hero-slider .slider-item img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .hero-slider .slider-caption {
+            position: absolute;
+            bottom: 15%;
+            left: 10%;
+            background: rgba(0, 51, 102, 0.8);
+            padding: 20px 30px;
+            border-radius: 5px;
+            max-width: 50%;
+        }
+
+        .hero-slider .slider-caption h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .slick-dots {
+            bottom: 20px;
+        }
+
+        .slick-dots li button:before {
+            font-size: 12px;
+            color: var(--light-color);
+        }
+
+        .slick-dots li.slick-active button:before {
+            color: var(--secondary-color);
+        }
+
+        /* ===== NEWS SECTION ===== */
+        .news-section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 600;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        .news-card-main {
+            border-left: 4px solid var(--primary-color);
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .news-card-main:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .news-list-container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-list-group {
+            flex: 1;
+        }
+
+        .news-list-group .list-group-item {
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .news-list-group .list-group-item:hover {
+            border-left-color: var(--secondary-color);
+            background-color: #f8f9fa;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-section {
+            background-color: var(--primary-color);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 50px 0 20px;
+            margin-top: 3rem;
+        }
+
+        .footer-section .footer-title {
+            color: var(--light-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-contact-info li {
+            margin-bottom: 10px;
+        }
+
+        .footer-contact-info i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--light-color);
+            margin-right: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .map-container {
+            border: 2px solid var(--secondary-color);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 1199.98px) {
+            .hero-slider .slider-caption {
+                max-width: 60%;
+            }
+            
+            .hero-slider .slider-caption h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .header-section .navbar-nav {
+                text-align: center;
+                padding: 10px 0;
+            }
+
+            .header-section .d-flex {
+                flex-direction: column;
+                align-items: center !important;
+                margin-top: 1rem;
+            }
+            
+            .header-section .d-flex > * {
+                margin-bottom: 10px;
+                width: 100%;
+            }
+            
+            .header-section .search-form {
+                min-width: auto;
+            }
+
+            .hero-slider .slider-item img {
+                height: 400px;
+            }
+
+            .hero-slider .slider-caption {
+                max-width: 80%;
+                bottom: 10%;
+                left: 10%;
+                padding: 15px;
+            }
+            
+            .hero-slider .slider-caption h2 {
+                font-size: 1.5rem;
+            }
+            
+            .news-card-main, .news-list-container {
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .header-section .logo-container {
+                max-width: 140px;
+            }
+            
+            .hero-slider .slider-item img {
+                height: 300px;
+            }
+            
+            .hero-slider .slider-caption {
+                max-width: 90%;
+                left: 5%;
+                bottom: 5%;
+            }
+            
+            .hero-slider .slider-caption h2 {
+                font-size: 1.3rem;
+            }
+            
+            .hero-slider .slider-caption p {
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .footer-section .row > div {
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .hero-slider .slider-caption {
+                position: relative;
+                max-width: 100%;
+                left: 0;
+                bottom: 0;
+                margin: -50px 15px 0;
+                background: rgba(0, 51, 102, 0.9);
+            }
+            
+            .hero-slider .slider-caption h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-section">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container">
+                <div class="logo-container">
+                    <a class="navbar-brand" href="#">
+                        <img src="https://upload.wikimedia.org/wikipedia/vi/thumb/e/ef/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_B%C3%A1ch_Khoa_H%C3%A0_N%E1%BB%99i.svg/1200px-Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_B%C3%A1ch_Khoa_H%C3%A0_N%E1%BB%99i.svg.png" alt="Logo HST" class="logo">
+                    </a>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#" data-key="navHome">Trang chủ</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink1" role="button" data-bs-toggle="dropdown" aria-expanded="false" data-key="navAbout">
+                                Về chúng tôi
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink1">
+                                <li><a class="dropdown-item" href="#" data-key="navHistory">Lịch sử</a></li>
+                                <li><a class="dropdown-item" href="#" data-key="navMissionVision">Sứ mệnh & Tầm nhìn</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-key="navResearch">Nghiên cứu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-key="navNewsEvents">Tin tức & Sự kiện</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-key="navContact">Liên hệ</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <form class="d-flex me-3 search-form">
+                            <input class="form-control me-2" type="search" placeholder="Tìm kiếm" aria-label="Search" data-key="searchPlaceholder">
+                            <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i></button>
+                        </form>
+                        <div class="dropdown me-3">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" id="language-display">
+                                <i class="fas fa-globe"></i> VI
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item lang-switcher" href="#" data-lang="vi">VI (Tiếng Việt)</a></li>
+                                <li><a class="dropdown-item lang-switcher" href="#" data-lang="en">EN (English)</a></li>
+                            </ul>
+                        </div>
+                        <a href="#" class="btn btn-primary" data-key="loginButton">Đăng nhập</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero-slider">
+        <div class="slider-item">
+            <img src="https://scontent.fhan17-1.fna.fbcdn.net/v/t39.30808-6/494161276_122122320008781556_7737264487007699414_n.png?_nc_cat=100&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=CtdstSiLF8IQ7kNvwEqwQBh&_nc_oc=AdkIdAdeO-qZ5DE5_3aZSMbH2-frTFv-ngyRx2C80Jl3njNDeP7bDdBs2LyZ7czZtI8&_nc_zt=23&_nc_ht=scontent.fhan17-1.fna&_nc_gid=e6gA80Ns6XuLN-mYxthyHg&oh=00_AfUHqt4Ynl1ufc362muIhjV52ntSBkfaWtk_EngKHJmtfA&oe=68B38AF5" alt="Hình ảnh slider 1" class="img-fluid">
+            <div class="slider-caption">
+                <h2 data-key="slider1Title">Chào mừng đến với Viện Công nghệ Khoa học Sức khỏe</h2>
+                <p data-key="slider1Subtitle">Xuất sắc trong Giáo dục và Nghiên cứu</p>
+            </div>
+        </div>
+        <div class="slider-item">
+            <img src="https://www.hust.edu.vn/uploads/sys/quality-assurance/2019/05/20171206-about-hust-banner.459957.20938.jpg" alt="Hình ảnh slider 2" class="img-fluid">
+            <div class="slider-caption">
+                <h2 data-key="slider2Title">Tiên phong trong Nghiên cứu Đổi mới</h2>
+                <p data-key="slider2Subtitle">Khám phá tương lai với các cơ sở vật chất hiện đại của chúng tôi.</p>
+            </div>
+        </div>
+        <div class="slider-item">
+            <img src="https://scontent.fhan17-1.fna.fbcdn.net/v/t39.30808-6/494161276_122122320008781556_7737264487007699414_n.png?_nc_cat=100&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=CtdstSiLF8IQ7kNvwEqwQBh&_nc_oc=AdkIdAdeO-qZ5DE5_3aZSMbH2-frTFv-ngyRx2C80Jl3njNDeP7bDdBs2LyZ7czZtI8&_nc_zt=23&_nc_ht=scontent.fhan17-1.fna&_nc_gid=e6gA80Ns6XuLN-mYxthyHg&oh=00_AfUHqt4Ynl1ufc362muIhjV52ntSBkfaWtk_EngKHJmtfA&oe=68B38AF5" alt="Hình ảnh slider 3" class="img-fluid">
+            <div class="slider-caption">
+                <h2 data-key="slider3Title">Đời sống Sinh viên Sôi động & Cộng đồng</h2>
+                <p data-key="slider3Subtitle">Tham gia cộng đồng các học giả và nhà lãnh đạo.</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="container news-section">
+        <section class="mb-5">
+            <h2 class="section-title" data-key="newsTitle">Tin tức & Thông báo</h2>
+            <div class="row align-items-stretch">
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100 news-card-main">
+                        <img src="https://scontent.fhan17-1.fna.fbcdn.net/v/t39.30808-6/535427474_122142100010781556_2598362498954389897_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_ohc=kGS4nqETHzIQ7kNvwH81cKp&_nc_oc=Adma68Vty6_eyT0kqNdg_f96f4kiao0YY-A5MHggW8G8xKHfuXna3RjxC9U6J4nz6B8&_nc_zt=23&_nc_ht=scontent.fhan17-1.fna&_nc_gid=DL_7O0cYoY8WyWNrYdF8rQ&oh=00_AfULs39ERWKMwTi10vjItOlLBbEzAD6Xw5rk5KgC8DghEA&oe=68B38247" class="card-img-top" alt="Tin tức nổi bật">
+                        <div class="card-body">
+                            <h5 class="card-title" data-key="news1Title">🌱 Một buổi sáng trọn vẹn – Khám phá bản thân cùng EQ (Trí tuệ cảm xúc) 🌱</h5>
+                            <p class="card-text text-muted" data-key="news1Date">20 tháng 8, 2025</p>
+                            <p class="card-text" data-key="news1Desc">Cuối tuần qua, tại Viện Khoa học và Công nghệ Sức khoẻ – Đại học Bách Khoa, Viện đã phối hợp tổ chức chương trình trải nghiệm đặc biệt dành cho học sinh ...</p>
+                            <a href="https://www.facebook.com/HST.HUST/posts/-m%E1%BB%99t-bu%E1%BB%95i-s%C3%A1ng-tr%E1%BB%8Dn-v%E1%BA%B9n-kh%C3%A1m-ph%C3%A1-b%E1%BA%A3n-th%C3%A2n-c%C3%B9ng-eq-tr%C3%AD-tu%E1%BB%87-c%E1%BA%A3m-x%C3%BAc-cu%E1%BB%91i-tu%E1%BA%A7n-qua-/122142100424781556/" class="btn btn-outline-primary" data-key="readMore">Đọc thêm</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="news-list-container">
+                        <div class="list-group news-list-group">
+                            <a href="https://www.facebook.com/HST.HUST/posts/%C4%91%E1%BA%A1i-h%E1%BB%8Dc-b%C3%A1ch-khoa-h%C3%A0-n%E1%BB%99i-v%C3%A0-%C4%91%E1%BA%A1i-h%E1%BB%8Dc-connecticut-hoa-k%E1%BB%B3-ph%E1%BB%91i-h%E1%BB%A3p-v%E1%BB%9Bi-%C4%91%E1%BA%A1i-h%E1%BB%8Dc-%C4%91%C3%A0-n/122109823922781556/" class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1" data-key="news2Title">Đại học Bách khoa Hà Nội và Đại học Connecticut – Hoa Kỳ phối hợp với Đại học Đà Nẵng, AVSE Global tổ chức "Hội thảo quốc tế về Khoa học và Công nghệ Sức khoẻ.</h6>
+                                    <small data-key="news2Date">12 tháng 3, 2025</small>
+                                </div>
+                                <p class="mb-1" data-key="news2Desc">Đại học Bách khoa Hà Nội và Đại học Connecticut – Hoa Kỳ phối hợp với Đại học Đà Nẵng, AVSE Global tổ chức "Hội thảo quốc tế về Khoa học và Công nghệ Sức khoẻ" – International Conference on Health Science and Technology - ICHST...</p>
+                            </a>
+                            <a href="https://www.facebook.com/HST.HUST/posts/ng%C3%A0y-29042025-vi%E1%BB%87n-khoa-h%E1%BB%8Dc-v%C3%A0-c%C3%B4ng-ngh%E1%BB%87-s%E1%BB%A9c-kh%E1%BB%8Fe-hst-v%C3%A0-c%C3%B4ng-ty-c%E1%BB%95-ph%E1%BA%A7n-%C4%91%E1%BA%A7u-t%C6%B0-/122122701440781556/" class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1" data-key="news3Title">Viện Khoa học và Công nghệ Sức khỏe (HST) và Công ty cổ phần đầu tư và phát triển công nghệ MBF chính thức ký kết Thỏa thuận hợp tác (MOU)</h6>
+                                    <small data-key="news3Date">30 tháng 4, 2025</small>
+                                </div>
+                                <p class="mb-1" data-key="news3Desc">Bản thỏa thuận là hành lang chính thức kết nối các nhà khoa học của HST và MBF Group thông qua các hoạt động đào tạo, nghiên cứu khoa học, phát triển sản phẩm, tư vấn và chuyển giao công nghệ...</p>
+                            </a>
+                            <a href="https://www.facebook.com/HST.HUST/posts/ng%C3%A0y-29042025-vi%E1%BB%87n-khoa-h%E1%BB%8Dc-v%C3%A0-c%C3%B4ng-ngh%E1%BB%87-s%E1%BB%A9c-kh%E1%BB%8Fe-hst-v%C3%A0-c%C3%B4ng-ty-c%E1%BB%95-ph%E1%BA%A7n-%C4%91%E1%BA%A7u-t%C6%B0-/122122701440781556/" class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1" data-key="news4Title">🎙 GS. Huỳnh Quyết Thắng phát biểu khai mạc Hội thảo Quốc tế về Khoa học và Công nghệ Sức khỏe lần thứ 2 (ICHST 2025)</h6>
+                                    <small data-key="news4Date">24 tháng 7, 2025</small>
+                                </div>
+                                <p class="mb-1" data-key="news4Desc">PGS. Thắng nhấn mạnh sự kiện lần này là cơ hội để kết nối các nhà khoa học, chuyên gia và tổ chức quốc tế, từ đó lan tỏa tri thức và đóng góp thiết thực cho sức khỏe cộng đồng..</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-title" data-key="footerContactTitle">Liên hệ với chúng tôi</h5>
+                    <p><strong data-key="footerInstituteName">Viện Khoa học công nghệ và sức khỏe</strong></p>
+                    <ul class="list-unstyled footer-contact-info">
+                        <li data-key="footerAddress"><i class="fas fa-map-marker-alt"></i> Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội, Việt Nam</li>
+                        <li><i class="fas fa-phone"></i> (+84) 94 532 6684 (future PhD.Nguyen Van Nam)</li>
+                        <li><i class="fas fa-envelope"></i> hst@hust.edu.vn</li>
+                    </ul>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/HST.HUST"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-title" data-key="footerLocationTitle">Vị trí của chúng tôi</h5>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.640944302638!2d105.84123231539213!3d21.00702589387438!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ac76ccab6151%3A0x5c42360a0a5be784!2zQsOhY2ggS2hvYSBIw6AgTuG7mWkgLSBIYW5vaSBVbml2ZXJzaXR5IG9mIFNjaWVuY2UgYW5kIFRlY2hub2xvZ3k!5e0!3m2!1svi!2s!4v1627999884501!5m2!1svi!2s" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 mb-4">
+                    <h5 class="footer-title" data-key="footerLinksTitle">Liên kết nhanh</h5>
+                    <ul class="list-unstyled footer-links row">
+                        <li class="col-6"><a href="#" data-key="linkAbout">Về HST</a></li>
+                        <li class="col-6"><a href="#" data-key="linkFaculty">Giảng viên</a></li>
+                        <li class="col-6"><a href="#" data-key="linkResearch">Nghiên cứu</a></li>
+                        <li class="col-6"><a href="#" data-key="linkNews">Tin tức</a></li>
+                        <li class="col-6"><a href="#" data-key="linkPolicy">Chính sách bảo mật</a></li>
+                        <li class="col-6"><a href="#" data-key="linkSitemap">Sơ đồ trang web</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center border-top pt-3">
+                    <p data-key="footerCopyright">© 2025 Viện Khoa học Công nghệ Sức khỏe. Tất cả quyền được bảo lưu.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    
+    <script>
+        $(document).ready(function(){
+            // Initialize Slick Carousel for the hero slider
+            $('.hero-slider').slick({
+                dots: true,
+                infinite: true,
+                speed: 500,
+                fade: true,
+                cssEase: 'linear',
+                autoplay: true,
+                autoplaySpeed: 5000,
+                arrows: false,
+                adaptiveHeight: true
+            });
+
+            // Bootstrap 5 multi-level dropdown functionality
+            $('.dropdown-menu a.dropdown-toggle').on('click', function(e) {
+                if (!$(this).next().hasClass('show')) {
+                    $(this).parents('.dropdown-menu').first().find('.show').removeClass('show');
+                }
+                var $subMenu = $(this).next('.dropdown-menu');
+                $subMenu.toggleClass('show');
+
+                $(this).parents('li.nav-item.dropdown.show').on('hidden.bs.dropdown', function(e) {
+                    $('.dropdown-submenu .show').removeClass('show');
+                });
+                return false;
+            });
+
+            // =======================================================
+            // ===== BẮT ĐẦU MÃ CHUYỂN ĐỔI NGÔN NGỮ =====
+            // =======================================================
+            
+            // Hàm để tải các tệp ngôn ngữ
+            async function loadTranslations(lang) {
+                try {
+                    const response = await fetch(`${lang}.json`);
+                    if (!response.ok) {
+                        throw new Error(`Network response was not ok for ${lang}.json`);
+                    }
+                    return response.json();
+                } catch (error) {
+                    console.error('Failed to load translations:', error);
+                    return {}; // Trả về object rỗng nếu có lỗi
+                }
+            }
+
+            // Hàm để áp dụng bản dịch lên trang
+            function applyTranslations(translations) {
+                $('[data-key]').each(function() {
+                    const key = $(this).data('key');
+                    if (translations[key]) {
+                        if ($(this).is('input[type="search"]')) {
+                            $(this).attr('placeholder', translations[key]);
+                        } else {
+                            $(this).html(translations[key]);
+                        }
+                    }
+                });
+            }
+
+            // Hàm chính để thay đổi ngôn ngữ
+            async function setLanguage(lang) {
+                const translations = await loadTranslations(lang);
+                applyTranslations(translations);
+                
+                $('#language-display').html(`<i class="fas fa-globe"></i> ${lang.toUpperCase()}`);
+                $('html').attr('lang', lang);
+                localStorage.setItem('language', lang);
+            }
+
+            // Bắt sự kiện click vào các mục chọn ngôn ngữ
+            $('.lang-switcher').on('click', function(e) {
+                e.preventDefault();
+                const selectedLang = $(this).data('lang');
+                setLanguage(selectedLang);
+            });
+
+            // Tải ngôn ngữ đã lưu hoặc mặc định khi trang được mở
+            const savedLang = localStorage.getItem('language') || 'vi';
+            setLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>
